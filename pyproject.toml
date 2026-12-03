@@ -1,0 +1,54 @@
+[project]
+name = "sa-credit-scorecard"
+version = "0.1.0"
+description = "WOE/logistic application scorecard with Gini, KS, PSI and adverse-action reason codes"
+readme = "README.md"
+authors = [
+    { name = "owen jr.", email = "owentsebe@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "rich>=15.0.0",
+    "scikit-learn>=1.9.1",
+]
+
+[project.scripts]
+sa-credit-scorecard = "sa_credit_scorecard:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+# scikit-learn and pandas ship no py.typed marker: untyped by construction.
+[[tool.mypy.overrides]]
+module = ["sklearn", "sklearn.*", "pandas", "pandas.*"]
+ignore_missing_imports = true
