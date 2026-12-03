@@ -1,8 +1,10 @@
 # How to read this repo
 
-If you have not done `ml-foundations` yet, do that first: five short steps using
-this same dataset. This file is the order to read *this* repo in, not all of it
-at once.
+Prerequisites: loading a CSV in pandas, a train/test split, and what AUC means.
+If those are new, spend an afternoon with the pandas "10 minutes" guide and the
+scikit-learn getting-started page first; everything below builds on them.
+
+This file is the order to read *this* repo in, not all of it at once.
 
 Total first pass: about three hours. Do not try to understand every line.
 
@@ -83,8 +85,8 @@ ratio features labelled `[0, 0)`.
 - Change `n_bins` from 8 to 12 and re-run. Look at the points table: what
   happened to the bins?
 - Add a feature (e.g. `person_age` grouped into bands). Re-run. Did Gini move?
-- Read `docs/` in `ml-foundations` for the resources that explain any concept
-  you are still guessing at.
+- Look up any concept you are still guessing at in the official pandas and
+  scikit-learn user guides, then come back to the code.
 
 ## What to ignore on a first pass
 
